@@ -18,7 +18,7 @@ p{color:#4a5568;margin-bottom:12px;font-size:14px}
 .highlight-green{background:#f0fff4;border-color:#48bb78}
 .btn{display:block;width:100%;background:#3182ce;color:#fff;border:none;padding:14px;border-radius:8px;font-size:16px;text-align:center;cursor:pointer}
 .btn:active{background:#2c5aa0}
-.btn:disabled{background:#a0aec0!important;cursor:not-allowed}
+.btn:disabled{background:#a0aec0!important;cursor:not-allowed;pointer-events:none}
 .btn-secondary{background:#718096}
 .btn-secondary:active{background:#5a6a7a}
 .btn-row{display:flex;gap:10px;margin-top:18px}
@@ -46,7 +46,8 @@ p{color:#4a5568;margin-bottom:12px;font-size:14px}
 
 .q-box{background:#f7fafc;border-radius:8px;padding:14px;margin:12px 0}
 .q-text{font-weight:700;color:#2d3748;margin-bottom:10px;font-size:13px;line-height:1.5}
-.warn{background:#fed7d7;color:#c53030;padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;text-align:center}
+.warn{background:#fed7d7;color:#c53030;padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px;text-align:center;display:none}
+.warn.show{display:block}
 
 .scale-row{display:flex;justify-content:space-between;gap:2px;margin:8px 0}
 .scale-labels{display:flex;justify-content:space-between;font-size:10px;color:#718096;margin-bottom:6px}
@@ -66,7 +67,7 @@ p{color:#4a5568;margin-bottom:12px;font-size:14px}
 .lk-num{font-weight:700;color:#4a5568;font-size:13px}
 .lk-anchors{display:flex;justify-content:space-between;font-size:10px;color:#718096;margin-top:3px}
 
-.chk-row{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:8px;border:1px solid #e2e8f0;margin:8px 0;cursor:pointer}
+.chk-row{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:8px;border:1px solid #e2e8f0;margin:8px 0;cursor:pointer;-webkit-user-select:none;user-select:none}
 .chk-row:active{background:#f7fafc}
 .chk-row.sel{background:#ebf8ff;border-color:#3182ce}
 .chk-box{width:22px;height:22px;border:2px solid #a0aec0;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -113,11 +114,11 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 (예: 입사동기, 동창, 투자 커뮤니티에서 알게 된 비슷한 또래 등)<br><br>
 설문에서 <strong>"다른 투자자 평균"</strong>은 이러한 지인들의 평균 수익률을 의미합니다.
 </div>
-<div class="chk-row" id="consent-row" ontouchstart="toggleConsent()" onclick="toggleConsent()">
+<div class="chk-row" id="consent-row">
 <div class="chk-box"></div>
 <span>위 내용을 이해했으며, 연구 참여에 동의합니다.</span>
 </div>
-<button class="btn" id="btn-start" disabled ontouchstart="goPage('practice')" onclick="goPage('practice')">시작하기</button>
+<button class="btn" id="btn-start" disabled>시작하기</button>
 </div>
 
 <div id="page-practice" class="card hidden">
@@ -153,7 +154,7 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 <div class="likert-row" id="prac-opts"></div>
 </div>
 <div id="prac-fb" class="hidden" style="padding:10px;border-radius:6px;margin-bottom:12px;font-size:13px"></div>
-<button class="btn" id="btn-prac-next" disabled ontouchstart="goPage('instructions')" onclick="goPage('instructions')">다음</button>
+<button class="btn" id="btn-prac-next" disabled>다음</button>
 </div>
 
 <div id="page-instructions" class="card hidden">
@@ -171,7 +172,7 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 • 각 상황에서 느끼시는 감정을 <strong>직관적으로</strong> 응답해 주세요<br>
 • 너무 오래 고민하지 않으셔도 됩니다
 </div>
-<button class="btn" ontouchstart="startMain()" onclick="startMain()">설문 시작</button>
+<button class="btn" id="btn-start-main">설문 시작</button>
 </div>
 
 <div id="page-main" class="card hidden">
@@ -179,7 +180,7 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 <div class="progress-bar"><div class="progress-fill" id="prog-bar" style="width:3.3%"></div></div>
 <div class="scenario-info">상황 <span id="sc-num">1</span> / 30</div>
 <div class="chart-box" id="sc-chart"></div>
-<div id="sc-warn" class="warn hidden">⚠️ 모든 문항에 응답해 주세요.</div>
+<div id="sc-warn" class="warn">⚠️ 모든 문항에 응답해 주세요.</div>
 <div class="q-box">
 <div class="q-text">Q1. 이 상황이 전반적으로 얼마나 좋거나 나쁘게 느껴지십니까?</div>
 <div class="scale-labels"><span>매우 나쁨</span><span>보통</span><span>매우 좋음</span></div>
@@ -196,8 +197,8 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 <div class="lk-anchors"><span>전혀 아니다</span><span>매우 그렇다</span></div>
 </div>
 <div class="btn-row">
-<button class="btn btn-secondary" id="btn-prev" ontouchstart="prevSc()" onclick="prevSc()">이전</button>
-<button class="btn" id="btn-next" ontouchstart="nextSc()" onclick="nextSc()">다음</button>
+<button class="btn btn-secondary" id="btn-prev">이전</button>
+<button class="btn" id="btn-next">다음</button>
 </div>
 </div>
 
@@ -216,7 +217,7 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 <div class="q-text">3. 가장 마음이 편했던 상황은 어떤 유형이었습니까?</div>
 <div id="mc3-opts"></div>
 </div>
-<button class="btn" ontouchstart="goPage('sc')" onclick="goPage('sc')">다음</button>
+<button class="btn" id="btn-mc-next">다음</button>
 </div>
 
 <div id="page-sc" class="card hidden">
@@ -228,7 +229,7 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 <div class="incom-item"><div class="incom-text">4. 나는 내 의견이 다른 사람들의 의견과 비슷한지 항상 궁금해한다.</div><div class="likert-row" id="inc4"></div><div class="lk-anchors"><span>전혀 아니다</span><span>매우 그렇다</span></div></div>
 <div class="incom-item"><div class="incom-text">5. 다른 사람들이 나와 비슷한 문제를 어떻게 해결하는지 알고 싶어한다.</div><div class="likert-row" id="inc5"></div><div class="lk-anchors"><span>전혀 아니다</span><span>매우 그렇다</span></div></div>
 <div class="incom-item"><div class="incom-text">6. 나는 내 생각이나 경험을 다른 사람들과 비교하는 것을 좋아한다.</div><div class="likert-row" id="inc6"></div><div class="lk-anchors"><span>전혀 아니다</span><span>매우 그렇다</span></div></div>
-<button class="btn" ontouchstart="goPage('demo')" onclick="goPage('demo')">다음</button>
+<button class="btn" id="btn-sc-next">다음</button>
 </div>
 
 <div id="page-demo" class="card hidden">
@@ -243,7 +244,7 @@ select:focus,input:focus{outline:none;border-color:#3182ce}
 <div class="form-group"><label class="form-label">투자 커뮤니티 이용 빈도</label><select id="d-comm"><option value="">선택</option><option value="1">전혀 안 함</option><option value="2">월 1-2회</option><option value="3">주 1-2회</option><option value="4">주 3-4회</option><option value="5">매일</option></select></div>
 <div class="q-box"><div class="q-text">높은 수익을 위해 높은 위험을 감수할 의향이 있다.</div><div class="likert-row" id="risk1"></div><div class="lk-anchors"><span>전혀 아니다</span><span>매우 그렇다</span></div></div>
 <div class="q-box"><div class="q-text">원금 손실 가능성이 있으면 투자하지 않는 편이다.</div><div class="likert-row" id="risk2"></div><div class="lk-anchors"><span>전혀 아니다</span><span>매우 그렇다</span></div></div>
-<button class="btn" ontouchstart="submit()" onclick="submit()">제출하기</button>
+<button class="btn" id="btn-submit">제출하기</button>
 </div>
 
 <div id="page-done" class="card hidden">
@@ -268,13 +269,31 @@ var scenarios=[
 {id:28,ri:-30,dr:0,rc:-30},{id:29,ri:-30,dr:-10,rc:-20},{id:30,ri:-30,dr:-20,rc:-10}
 ];
 var shuf=[],cur=0,resp=[],mc={mc1:null,mc2:null,mc3:null},incom={},inv=[],risk={r1:null,r2:null};
+var consentChecked=false;
 
 function init(){
 buildPrac();buildQ1();buildLikert('q2-row','q2');buildLikert('q3-row','q3');
 buildLikert('mc1-row','mc1');buildMC();
 for(var i=1;i<=6;i++)buildLikert('inc'+i,'inc'+i);
 buildLikert('risk1','risk1');buildLikert('risk2','risk2');
-buildInv();
+buildInv();bindEvents();
+}
+
+function bindEvents(){
+document.getElementById('consent-row').addEventListener('click',function(e){
+e.preventDefault();e.stopPropagation();
+consentChecked=!consentChecked;
+this.classList.toggle('sel',consentChecked);
+document.getElementById('btn-start').disabled=!consentChecked;
+});
+document.getElementById('btn-start').addEventListener('click',function(){if(consentChecked)goPage('practice');});
+document.getElementById('btn-prac-next').addEventListener('click',function(){goPage('instructions');});
+document.getElementById('btn-start-main').addEventListener('click',startMain);
+document.getElementById('btn-prev').addEventListener('click',prevSc);
+document.getElementById('btn-next').addEventListener('click',nextSc);
+document.getElementById('btn-mc-next').addEventListener('click',function(){goPage('sc');});
+document.getElementById('btn-sc-next').addEventListener('click',function(){goPage('demo');});
+document.getElementById('btn-submit').addEventListener('click',submit);
 }
 
 function buildPrac(){
@@ -282,7 +301,7 @@ var c=document.getElementById('prac-opts'),opts=['5%p','10%p','15%p','20%p'];
 for(var i=0;i<4;i++){
 var d=document.createElement('div');d.className='lk-opt';d.setAttribute('data-v',i+1);
 d.innerHTML='<div class="lk-rad"></div><div class="lk-num">'+opts[i]+'</div>';
-d.ontouchstart=d.onclick=function(e){e.preventDefault();selPrac(this)};
+d.addEventListener('click',function(e){e.preventDefault();selPrac(this);});
 c.appendChild(d);
 }
 }
@@ -302,7 +321,7 @@ var c=document.getElementById('q1-row');
 for(var i=-5;i<=5;i++){
 var d=document.createElement('div');d.className='sc-opt';d.setAttribute('data-v',i);
 d.innerHTML='<div class="sc-circ">'+i+'</div>';
-d.ontouchstart=d.onclick=function(e){e.preventDefault();selQ1(this)};
+d.addEventListener('click',function(e){e.preventDefault();selQ1(this);});
 c.appendChild(d);
 }
 }
@@ -319,7 +338,7 @@ var c=document.getElementById(id);if(!c)return;
 for(var i=1;i<=7;i++){
 var d=document.createElement('div');d.className='lk-opt';d.setAttribute('data-v',i);d.setAttribute('data-k',key);
 d.innerHTML='<div class="lk-rad"></div><div class="lk-num">'+i+'</div>';
-d.ontouchstart=d.onclick=function(e){e.preventDefault();selLk(this)};
+d.addEventListener('click',function(e){e.preventDefault();selLk(this);});
 c.appendChild(d);
 }
 }
@@ -343,11 +362,11 @@ var c2=document.getElementById('mc2-opts'),c3=document.getElementById('mc3-opts'
 for(var i=0;i<3;i++){
 var d2=document.createElement('div');d2.className='rad-opt';d2.setAttribute('data-v',i+1);d2.setAttribute('data-g','mc2');
 d2.innerHTML='<div class="rad-circ"></div><span>'+o2[i]+'</span>';
-d2.ontouchstart=d2.onclick=function(e){e.preventDefault();selRad(this)};
+d2.addEventListener('click',function(e){e.preventDefault();selRad(this);});
 c2.appendChild(d2);
 var d3=document.createElement('div');d3.className='rad-opt';d3.setAttribute('data-v',i+1);d3.setAttribute('data-g','mc3');
 d3.innerHTML='<div class="rad-circ"></div><span>'+o3[i]+'</span>';
-d3.ontouchstart=d3.onclick=function(e){e.preventDefault();selRad(this)};
+d3.addEventListener('click',function(e){e.preventDefault();selRad(this);});
 c3.appendChild(d3);
 }
 }
@@ -365,7 +384,7 @@ var items=[['savings','예적금'],['stock','국내주식'],['foreign','해외�
 for(var i=0;i<items.length;i++){
 var d=document.createElement('div');d.className='chk-row';d.setAttribute('data-v',items[i][0]);
 d.innerHTML='<div class="chk-box"></div><span>'+items[i][1]+'</span>';
-d.ontouchstart=d.onclick=function(e){e.preventDefault();selInv(this)};
+d.addEventListener('click',function(e){e.preventDefault();selInv(this);});
 c.appendChild(d);
 }
 }
@@ -388,11 +407,6 @@ if(inv.indexOf(v)<0)inv.push(v);
 }else{inv=inv.filter(function(x){return x!==v});}
 }
 
-function toggleConsent(){
-var r=document.getElementById('consent-row');r.classList.toggle('sel');
-document.getElementById('btn-start').disabled=!r.classList.contains('sel');
-}
-
 function goPage(p){
 var pages=['intro','practice','instructions','main','mc','sc','demo','done'];
 for(var i=0;i<pages.length;i++)document.getElementById('page-'+pages[i]).classList.add('hidden');
@@ -407,8 +421,8 @@ cur=0;goPage('main');renderSc();
 }
 
 function renderSc(){
-// ★ 경고 먼저 숨기기 (가장 먼저 실행)
-document.getElementById('sc-warn').classList.add('hidden');
+var warn=document.getElementById('sc-warn');
+warn.classList.remove('show');
 
 var s=shuf[cur];
 document.getElementById('sc-num').textContent=cur+1;
@@ -431,14 +445,13 @@ function prevSc(){if(cur>0){cur--;renderSc();}}
 function nextSc(){
 var r=resp[cur];
 if(r.q1===null||r.q2===null||r.q3===null){
-document.getElementById('sc-warn').classList.remove('hidden');
+document.getElementById('sc-warn').classList.add('show');
 return;
 }
-document.getElementById('sc-warn').classList.add('hidden');
 if(cur<29){cur++;renderSc();}else{goPage('mc');}
 }
 
-var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxv4f5vRkaiOsCLGyNCEoIMvFv0ul3N6o5Caz5BPoeXw25M2D_4riFTl-4BggswQBYo/exec';
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbxv4f5vRkaiOsCLGyNCEoIMvFv0ul3N6o5Caz5BPoeXw25M2D_4riFTl-4BggswQBYo/exec';
 
 function submit(){
 var data={
@@ -460,16 +473,16 @@ risk_averse:risk.r2
 
 goPage('done');
 
-fetch(SCRIPT_URL, {
-method: 'POST',
-mode: 'no-cors',
-headers: {'Content-Type': 'application/json'},
-body: JSON.stringify(data)
+fetch(SCRIPT_URL,{
+method:'POST',
+mode:'no-cors',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(data)
 }).then(function(){
-document.getElementById('submit-status').innerHTML = '<strong>✅ 전송 완료</strong><br>응답이 성공적으로 저장되었습니다.<br>창을 닫으셔도 됩니다.';
+document.getElementById('submit-status').innerHTML='<strong>✅ 전송 완료</strong><br>응답이 성공적으로 저장되었습니다.<br>창을 닫으셔도 됩니다.';
 }).catch(function(err){
-document.getElementById('submit-status').innerHTML = '<strong>⚠️ 전송 실패</strong><br>네트워크 오류가 발생했습니다.<br>관리자에게 문의해 주세요.';
-document.getElementById('submit-status').className = 'highlight highlight-red';
+document.getElementById('submit-status').innerHTML='<strong>⚠️ 전송 실패</strong><br>네트워크 오류가 발생했습니다.<br>관리자에게 문의해 주세요.';
+document.getElementById('submit-status').className='highlight highlight-red';
 console.error(err);
 });
 }
